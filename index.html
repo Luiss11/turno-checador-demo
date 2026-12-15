@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Turno · Checador digital para la LFT 2027 · Cendra Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--ink:#0f1b2d;--mute:#5b6678;--line:#e2e6ec;--p:#0f1b2d;--a:#c6f135;--ok:#1a9b5b;--w:#e08a00;--bad:#d63b3b;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.15}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.banner{background:#0b1422;color:#cfd8e6;font-size:13px;text-align:center;padding:7px 12px}
+.banner b{color:var(--a)}
+header{background:var(--p);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px 'Space Grotesk'}
+.brand i{width:34px;height:34px;border-radius:9px;background:var(--a);color:var(--p);display:grid;place-items:center;font-style:normal}
+.brand small{font:500 12px Inter;color:#9fb0c7;display:block}
+.nav a.cta{background:var(--a);color:var(--p);text-decoration:none;font-weight:700;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.hero{padding:44px 0 56px;display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:46px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p.l{color:#c6d1e0;font-size:17px;margin:16px 0 22px;max-width:620px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:#1b2a42;color:#dbe4f0;border-radius:999px;padding:6px 12px;font-size:13px}
+.count{background:#14223a;border:1px solid #24375a;border-radius:18px;padding:22px;color:#fff}
+.count .n{font:700 64px 'Space Grotesk';color:var(--a);line-height:1}
+.count .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.count .row2 div{background:#0f1b2d;border-radius:12px;padding:12px;font-size:13px;color:#aebcd0}
+.count .row2 b{display:block;color:#fff;font-size:18px}
+section.sec{padding:48px 0}
+.sec h2{font-size:32px;margin-bottom:6px}
+.lead{color:var(--mute);max-width:760px;margin-bottom:22px}
+.demo{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}.demo>div{min-width:0}
+.phone{background:#0f1b2d;border-radius:34px;padding:12px;box-shadow:0 20px 50px #0f1b2d33;position:sticky;top:12px}
+.scr{background:#fff;border-radius:24px;min-height:600px;overflow:hidden;display:flex;flex-direction:column}
+.scr .top{background:var(--p);color:#fff;padding:16px 18px}
+.scr .top small{color:#9fb0c7}
+.scr .body{padding:16px;flex:1;display:flex;flex-direction:column;gap:10px}
+.clock{font:700 40px 'Space Grotesk';text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
+.btn.a{background:var(--a);color:var(--p)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.emp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:left;width:100%}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pin button{border:1px solid var(--line);background:#f7f8fa;border-radius:12px;padding:12px;font:700 20px Inter}
+.dots{display:flex;justify-content:center;gap:10px;margin:6px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--p)}
+.dots i.on{background:var(--p)}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:#eef1f5;color:var(--mute)}
+.tag.ok{background:#e3f6ec;color:var(--ok)}.tag.w{background:#fff2dc;color:#a86600}.tag.bad{background:#fde6e6;color:var(--bad)}.tag.p{background:#e9eefb;color:#2b4a9a}
+.small{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font:700 26px 'Space Grotesk'}
+.kpi span{font-size:12.5px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid #eef1f5;vertical-align:middle}
+.tw{overflow-x:auto}
+.bar{height:8px;border-radius:9px;background:#eef1f5;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.alert{border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.alert.w{background:#fff6e5;border:1px solid #ffd99a}.alert.bad{background:#fdeeee;border:1px solid #f3b9b9}.alert.ok{background:#eaf8f0;border:1px solid #b9e6cc}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--a);font-weight:800;margin-bottom:8px}
+.law li{margin:8px 0 8px 18px}
+.plan{position:relative}
+.plan.best{border:2px solid var(--p)}
+.plan .pr{font:700 34px 'Space Grotesk'}
+.plan ul{margin:12px 0 16px 18px;color:var(--mute)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:8px;color:var(--mute)}
+footer{background:var(--p);color:#9fb0c7;padding:28px 0;font-size:13px}
+#modal{position:fixed;inset:0;background:#0f1b2d99;display:none;place-items:center;z-index:50;padding:16px}
+#modal .box{background:#fff;border-radius:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;display:none;z-index:60;max-width:92vw}
+.qr{display:grid;grid-template-columns:repeat(25,1fr);width:220px;height:220px;margin:10px auto;border:10px solid #fff;outline:1px solid var(--line)}
+.qr i{background:#fff}.qr i.k{background:#0f1b2d}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:34px}.demo{grid-template-columns:1fr}.phone{position:static;max-width:360px;margin:0 auto}.kpi{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}#modal{position:static;background:none}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">Demo de <b>Cendra Studio</b> · Negocio y datos de ejemplo · Prueba la app del empleado y el panel del dueño</div>
+<header><div class="wrap">
+ <div class="nav"><div class="brand"><i>T</i><div>Turno<small>Checador digital · LFT 2027</small></div></div><a class="cta" href="#demo">Probar la demo</a></div>
+ <div class="hero">
+  <div>
+   <h1>El registro electrónico de jornada es <em>obligatorio desde el 1 de enero de 2027</em></h1>
+   <p class="l">Tus empleados checan entrada, comida y salida escaneando un QR con su celular. Tú ves todo en tiempo real, las horas extra se calculan solas con los nuevos topes y tienes el reporte listo si llega una inspección. Sin comprar aparatos.</p>
+   <div class="pills"><span>✓ Sin reloj checador físico</span><span>✓ Registros que no se pueden alterar</span><span>✓ Horas extra con topes 2027</span><span>✓ Reporte para la STPS en 1 clic</span></div>
+  </div>
+  <div class="count">
+   <div class="small" style="color:#9fb0c7" id="cdL">Faltan</div>
+   <div class="n" id="cdN">—</div>
+   <div id="cdT" style="color:#c6d1e0">días para que sea obligatorio</div>
+   <div class="row2"><div><b>$29,327 – $586,550</b>multa por no llevar el registro (250 a 5,000 UMA)</div><div><b>46 h</b>jornada máxima semanal en 2027 (baja a 40 h en 2030)</div></div>
+  </div>
+ </div>
+</div></header>
+
+<section class="sec" id="demo"><div class="wrap">
+ <h2>Pruébalo: así funciona en un negocio real</h2>
+ <p class="lead">Negocio de ejemplo: <b>Taquería La Esquina</b>, 8 empleados en dos turnos. En el celular está lo que ve el empleado; en el panel, lo que ve el dueño. Checa con cualquier empleado y mira cómo aparece al instante en el panel.</p>
+ <div class="demo">
+  <div class="phone"><div class="scr" id="ph"></div></div>
+  <div>
+   <div class="tabs" id="tabs"></div>
+   <div id="pane"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="background:#fff"><div class="wrap">
+ <h2>Listo en una tarde</h2>
+ <p class="lead">Nosotros lo configuramos contigo en tu negocio.</p>
+ <div class="g3">
+  <div class="card step"><b>1</b><h3>Damos de alta tu equipo</h3><p class="small">Nombre, puesto, horario y un PIN para cada empleado. Si tienes sucursales, cada una con su ubicación.</p></div>
+  <div class="card step"><b>2</b><h3>Pegamos el QR en el local</h3><p class="small">El empleado lo escanea con su celular. El sistema valida la hora del servidor y que esté dentro del local.</p></div>
+  <div class="card step"><b>3</b><h3>Tú solo revisas</h3><p class="small">Retardos, faltas, horas extra y el reporte semanal te llegan por WhatsApp. El historial queda guardado y protegido.</p></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap g2">
+ <div>
+  <h2>Qué pide la ley y cómo lo cubre Turno</h2>
+  <p class="lead">Reforma a la Ley Federal del Trabajo (art. 132, fracción XXXIV), publicada el 1 de mayo de 2026.</p>
+  <ul class="law">
+   <li><b>Registro electrónico de cada trabajador</b> con hora de inicio y fin de la jornada → entrada, comida y salida desde el celular con hora del servidor.</li>
+   <li><b>Entregarlo a la autoridad cuando lo pida</b> → reporte imprimible o PDF por periodo y por empleado.</li>
+   <li><b>Registro inviolable y trazable</b> → cada checada queda encadenada a la anterior; si alguien la altera, el sistema lo detecta. Las correcciones se agregan con motivo y nunca borran el dato original.</li>
+   <li><b>Nuevos límites de jornada y horas extra</b> → cálculo automático con 46 h semanales en 2027 y alertas antes de pasarse.</li>
+  </ul>
+ </div>
+ <div class="card" style="align-self:start">
+  <h3 style="margin-bottom:8px">📌 Pendiente oficial</h3>
+  <p class="small">La STPS anunció que publicará los lineamientos del registro electrónico en el Diario Oficial a mediados de diciembre de 2026. Turno se ajusta a lo que establezcan esos lineamientos sin costo extra para nuestros clientes.</p>
+  <p class="small" style="margin-top:10px">Esta página es informativa y no sustituye asesoría legal o contable.</p>
+ </div>
+</div></section>
+
+<section class="sec" style="background:#fff"><div class="wrap">
+ <h2>Planes</h2>
+ <p class="lead">Precio mensual por negocio, sin contratos forzosos. Instalación, QR impresos y capacitación incluidos en Durango.</p>
+ <div class="g3">
+  <div class="card plan"><h3>Básico</h3><div class="pr">$249<span class="small">/mes</span></div><div class="small">Hasta 10 empleados</div><ul><li>Checador por QR con GPS</li><li>Panel del dueño</li><li>Horas extra y retardos</li><li>Reporte para inspección</li></ul><a class="btn g w" href="#contacto" style="display:block;text-align:center;text-decoration:none">Lo quiero</a></div>
+  <div class="card plan best"><span class="tag ok" style="position:absolute;top:14px;right:14px">Más elegido</span><h3>Negocio</h3><div class="pr">$449<span class="small">/mes</span></div><div class="small">Hasta 30 empleados</div><ul><li>Todo lo del Básico</li><li>Selfie al checar</li><li>Resumen semanal por WhatsApp</li><li>Exportar para nómina</li></ul><a class="btn a w" href="#contacto" style="display:block;text-align:center;text-decoration:none">Lo quiero</a></div>
+  <div class="card plan"><h3>Sucursales</h3><div class="pr">A medida</div><div class="small">Varias ubicaciones</div><ul><li>Todo lo del plan Negocio</li><li>Un QR y una ubicación por sucursal</li><li>Vista consolidada</li><li>Integración con tu sistema</li></ul><a class="btn g w" href="#contacto" style="display:block;text-align:center;text-decoration:none">Cotizar</a></div>
+ </div>
+</div></section>
+
+<section class="sec faq"><div class="wrap">
+ <h2>Preguntas frecuentes</h2>
+ <details><summary>¿Necesito comprar un reloj checador?</summary><p>No. La ley pide un registro electrónico, no un aparato específico. Tus empleados usan su propio celular y un QR pegado en el local.</p></details>
+ <details><summary>¿Y si un empleado no tiene celular o se le acabó la pila?</summary><p>Puedes dejar una tablet en la entrada, o el encargado registra la checada desde su panel; queda marcada como "registrada por encargado".</p></details>
+ <details><summary>¿Qué pasa si alguien olvida checar?</summary><p>El encargado agrega una corrección con motivo. El registro original no se borra y la corrección queda visible en el reporte, como pide la trazabilidad.</p></details>
+ <details><summary>¿Aplica para negocios chicos?</summary><p>La reforma aplica a todo patrón. Los lineamientos que publique la STPS pueden fijar plazos o excepciones; te avisamos y ajustamos el sistema.</p></details>
+ <details><summary>¿Mis datos están seguros?</summary><p>Los registros se guardan en la nube con respaldo diario. No usamos huella digital, así evitas manejar datos biométricos.</p></details>
+</div></section>
+
+<footer id="contacto"><div class="wrap">
+ <p style="color:#fff;font-weight:700;font-size:16px;margin-bottom:6px">Turno · por Cendra Studio</p>
+ <p>Demo creada por Cendra Studio. El negocio, los empleados, las checadas y las cifras son de ejemplo y no se guardan en ningún servidor. Precios sugeridos sujetos a cambio. El cálculo de horas extra es orientativo conforme a la reforma a la LFT publicada el 1 de mayo de 2026; valida con tu contador.</p>
+</div></footer>
+
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dlabel=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})};
+const mxn=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const h1=n=>(Math.round(n*10)/10).toLocaleString('es-MX')+' h';
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').style.display='grid'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').style.display='none'};
+
+/* SHA-256 */
+function sha256(s){const r=(v,a)=>(v>>>a)|(v<<(32-a));let m=Math.pow,mw=m(2,32),res='',w=[],bl=unescape(encodeURIComponent(s));let L=bl.length*8;const H=sha256.h=sha256.h||[],K=sha256.k=sha256.k||[];let pl=K.length;const ic={};for(let c=2;pl<64;c++){if(!ic[c]){for(let i=0;i<313;i+=c)ic[i]=c;H[pl]=(m(c,.5)*mw)|0;K[pl++]=(m(c,1/3)*mw)|0}}let h=H.slice(0,8);bl+='\x80';while(bl.length%64-56)bl+='\x00';for(let i=0;i<bl.length;i++){const j=bl.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=((L/mw)|0);w[w.length]=L;for(let j=0;j<w.length;){const W=w.slice(j,j+=16),oh=h;h=h.slice(0,8);for(let i=0;i<64;i++){const w15=W[i-15],w2=W[i-2],a=h[0],e=h[4];const t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+K[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);const t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(let i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(let i=0;i<8;i++)for(let j=3;j+1;j--){const b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+
+/* Datos */
+const TYPES={in:'Entrada',ls:'Inicio comida',le:'Fin comida',out:'Salida'};
+const COL=['#2b6cb0','#c05621','#2f855a','#805ad5','#b83280','#2c7a7b','#975a16','#4a5568'];
+const EMP=[
+ {id:1,n:'María López',r:'Cajera',in:'08:00',out:'16:00',pin:'1234',rate:55,off:0},
+ {id:2,n:'José Ramírez',r:'Taquero',in:'12:00',out:'20:00',pin:'2222',rate:62,off:2},
+ {id:3,n:'Daniel Soto',r:'Encargado de cocina',in:'10:00',out:'20:00',pin:'3333',rate:70,off:3,long:1},
+ {id:4,n:'Ana Herrera',r:'Mesera',in:'14:00',out:'22:00',pin:'4444',rate:48,off:1},
+ {id:5,n:'Luis Vargas',r:'Repartidor',in:'13:00',out:'21:00',pin:'5555',rate:50,off:4},
+ {id:6,n:'Karla Núñez',r:'Mesera',in:'08:00',out:'15:00',pin:'6666',rate:48,off:5},
+ {id:7,n:'Pedro Ortiz',r:'Taquero noche',in:'16:00',out:'23:59',pin:'7777',rate:62,off:2},
+ {id:8,n:'Sofía Cruz',r:'Lavaloza',in:'15:00',out:'23:00',pin:'8888',rate:45,off:6}];
+const ini=n=>n.split(' ').map(x=>x[0]).join('');
+let SEED=7;const rnd=()=>(SEED=(SEED*9301+49297)%233280)/233280;
+const REC=[];let LAST='0'.repeat(64);
+function addRec(emp,type,ts,src,extra){const r={id:REC.length+1,emp,type,ts,src:src||'QR + GPS',prev:LAST,...(extra||{})};r.hash=sha256([r.id,r.emp,r.type,r.ts,r.src,r.ref||'',r.reason||'',r.prev].join('|'));LAST=r.hash;REC.push(r);return r}
+const T=(dayDate,hhmm,jit)=>{const [h,m]=hhmm.split(':').map(Number);const d=new Date(dayDate);d.setHours(h,m,0,0);return d.getTime()+Math.round((jit||0)*60000)};
+const NOW=new Date();const today0=new Date(NOW);today0.setHours(0,0,0,0);
+const dow=(today0.getDay()+6)%7; // 0=lunes
+const weekStart=new Date(today0);weekStart.setDate(weekStart.getDate()-dow);
+const prevStart=new Date(weekStart);prevStart.setDate(prevStart.getDate()-7);
+(function seed(){
+ const days=[];for(let i=0;i<7+dow;i++){const d=new Date(prevStart);d.setDate(d.getDate()+i);days.push(d)}
+ const evs=[];
+ days.forEach((d,di)=>{const wd=(d.getDay()+6)%7;const isToday=d.getTime()===today0.getTime();
+  EMP.forEach(e=>{if(wd===e.off)return;if(e.id===5&&di===3)return; // una falta
+   let late=rnd()<.13?8+rnd()*25:-rnd()*6;
+   const tin=T(d,e.in,late);let outS=e.out;if(e.long)outS=wd===5?'21:30':'20:30';
+   let tout=T(d,outS,rnd()*20-4);if(outS==='23:59')tout=T(d,'23:55',rnd()*4);
+   const ls=tin+Math.round((4+rnd()*.5)*3600000),le=ls+Math.round((30+rnd()*10)*60000);
+   if(isToday){ if(tin>NOW.getTime())return; evs.push([e.id,'in',tin]); if(ls<NOW)evs.push([e.id,'ls',ls]); if(le<NOW)evs.push([e.id,'le',le]); if(tout<NOW&&!(e.id===7||e.id===8))evs.push([e.id,'out',tout]); return}
+   evs.push([e.id,'in',tin],[e.id,'ls',ls],[e.id,'le',le]);
+   if(!(e.id===4&&di===2))evs.push([e.id,'out',tout]); // olvido de salida
+  })});
+ evs.sort((a,b)=>a[2]-b[2]).forEach(v=>addRec(v[0],v[1],v[2]));
+ // corrección del olvido de Ana
+ const d=new Date(prevStart);d.setDate(d.getDate()+2);
+ addRec(4,'out',T(d,'22:05'),'Corrección del encargado',{corr:1,reason:'Olvidó checar salida; confirmado con cámara del local',by:'Daniel Soto',at:T(d,'23:58')});
+})();
+const empById=id=>EMP.find(e=>e.id===id);
+function dayData(id,k){const rs=REC.filter(r=>r.emp===id&&dkey(r.ts)===k);const g=t=>{const c=rs.filter(r=>r.type===t);return c.length?c[c.length-1]:null};
+ const i=g('in'),ls=g('ls'),le=g('le'),o=g('out');let hrs=0;if(i&&o){hrs=(o.ts-i.ts)/3600000;if(ls&&le)hrs-=(le.ts-ls.ts)/3600000}
+ const e=empById(id);const lateMin=i?Math.round((i.ts-T(new Date(i.ts),e.in))/60000):0;
+ return{i,ls,le,o,hrs:Math.max(0,hrs),late:lateMin>10?lateMin:0,corr:rs.some(r=>r.corr),open:i&&!o}}
+function weekCalc(start){const ks=[...Array(7)].map((_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return dkey(d)});
+ return EMP.map(e=>{const ds=ks.map(k=>dayData(e.id,k));const tot=ds.reduce((s,d)=>s+d.hrs,0);const ex=Math.max(0,tot-46);const dob=Math.min(ex,9),tri=Math.max(0,ex-9);
+  return{e,ds,ks,tot,ex,dob,tri,cost:dob*2*e.rate+tri*3*e.rate,lates:ds.filter(d=>d.late).length,abs:ks.filter((k,i)=>!ds[i].i&&((new Date(start).getDay()+i+6)%7)!==e.off&&k<=dkey(NOW)).length}})}
+
+/* ===== Teléfono ===== */
+let PH={step:'scan',emp:null,pin:''};
+function nextType(id){const d=dayData(id,dkey(Date.now()));if(!d.i)return'in';if(!d.ls&&!d.o)return'ls';if(d.ls&&!d.le)return'le';if(!d.o)return'out';return null}
+function ph(){const s=$('#ph');const tick=`<div class="clock" id="clk">${hm(Date.now())}<span style="font-size:22px">:${pad(new Date().getSeconds())}</span></div><div class="small" style="text-align:center">${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})} · hora del servidor</div>`;
+ if(PH.step==='scan'){s.innerHTML=`<div class="top"><b>Taquería La Esquina</b><br><small>Escaneaste el QR de la entrada</small></div><div class="body">${tick}<p class="small" style="margin-top:6px">¿Quién eres? <span class="tag p">Demo: elige un empleado</span></p>${EMP.map((e,i)=>`<button class="emp" data-e="${e.id}"><span class="av" style="background:${COL[i]}">${ini(e.n)}</span><span><b style="font-size:14px">${e.n}</b><br><span class="small">${e.r} · ${e.in}–${e.out==='23:59'?'00:00':e.out}</span></span></button>`).join('')}</div>`;
+  $$('#ph .emp').forEach(b=>b.onclick=()=>{PH={step:'pin',emp:+b.dataset.e,pin:''};ph()});return}
+ const e=empById(PH.emp);
+ if(PH.step==='pin'){s.innerHTML=`<div class="top"><b>${e.n}</b><br><small>${e.r}</small></div><div class="body"><p style="text-align:center;font-weight:700">Escribe tu PIN</p><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<PH.pin.length?'on':''}"></i>`).join('')}</div><p class="small" style="text-align:center">Demo: el PIN es <b>${e.pin}</b></p><div class="pin">${[1,2,3,4,5,6,7,8,9,'←',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><button class="btn g w" id="bk">Cambiar de empleado</button></div>`;
+  $$('#ph .pin button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='←')PH.pin=PH.pin.slice(0,-1);else if(k==='✓'){}else if(PH.pin.length<4)PH.pin+=k;
+   if(PH.pin.length===4){if(PH.pin===e.pin){PH.step='act';ph()}else{PH.pin='';ph();toast('PIN incorrecto, intenta de nuevo')}}else ph()});
+  $('#bk').onclick=()=>{PH={step:'scan'};ph()};return}
+ if(PH.step==='act'){const nt=nextType(e.id);const d=dayData(e.id,dkey(Date.now()));
+  s.innerHTML=`<div class="top"><b>Hola, ${e.n.split(' ')[0]} 👋</b><br><small>Turno ${e.in}–${e.out==='23:59'?'00:00':e.out}</small></div><div class="body">${tick}
+  <div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between"><span class="small">Entrada</span><b>${d.i?hm(d.i.ts):'—'}</b></div><div style="display:flex;justify-content:space-between"><span class="small">Comida</span><b>${d.ls?hm(d.ls.ts):'—'} – ${d.le?hm(d.le.ts):'—'}</b></div><div style="display:flex;justify-content:space-between"><span class="small">Salida</span><b>${d.o?hm(d.o.ts):'—'}</b></div></div>
+  <div id="gps" class="small">📍 Verificando ubicación…</div>
+  ${nt?`<button class="btn a w" id="go" style="font-size:18px;padding:16px" disabled>Registrar ${TYPES[nt].toLowerCase()}</button>`:`<div class="alert ok">Ya completaste tu jornada de hoy. ¡Buen descanso!</div>`}
+  <button class="btn g w" id="bk">Salir</button></div>`;
+  setTimeout(()=>{const g=$('#gps');if(!g)return;g.innerHTML='📍 <b style="color:var(--ok)">Dentro del local</b> · a 18 m de la entrada';const go=$('#go');if(go)go.disabled=false},700);
+  if(nt)$('#go').onclick=()=>{const r=addRec(e.id,nt,Date.now());PH.step='ok';PH.rec=r;ph();render();toast(`${e.n}: ${TYPES[nt].toLowerCase()} ${hm(r.ts)} → ya aparece en el panel`)};
+  $('#bk').onclick=()=>{PH={step:'scan'};ph()};return}
+ if(PH.step==='ok'){const r=PH.rec;s.innerHTML=`<div class="top"><b>Registro guardado ✓</b><br><small>${e.n}</small></div><div class="body" style="text-align:center"><div style="font-size:54px">✅</div><h3>${TYPES[r.type]} · ${hm(r.ts)}</h3><p class="small">${new Date(r.ts).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</p><div class="card" style="text-align:left;padding:12px"><div class="small">Comprobante #${r.id}</div><div class="mono" style="word-break:break-all">${r.hash.slice(0,32)}…</div><div class="small" style="margin-top:6px">Te llega copia por WhatsApp. Este registro no se puede modificar.</div></div><button class="btn w" id="bk">Listo</button></div>`;
+  $('#bk').onclick=()=>{PH={step:'scan'};ph()}}}
+setInterval(()=>{const c=$('#clk');if(c)c.innerHTML=`${hm(Date.now())}<span style="font-size:22px">:${pad(new Date().getSeconds())}</span>`},1000);
+
+/* ===== Panel ===== */
+const TABS=[['hoy','Hoy'],['sem','Semana y horas extra'],['bit','Bitácora protegida'],['cor','Correcciones'],['rep','Reporte para inspección'],['emp','Empleados y QR']];
+let TAB='hoy',WK='prev',TAMPER=false;
+function tabs(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?'on':''}">${t[1]}</button>`).join('');$$('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render()})}
+function render(){tabs();const P=$('#pane');({hoy,sem,bit,cor,rep,emp})[TAB](P)}
+function hoy(P){const k=dkey(Date.now());const rows=EMP.map((e,i)=>({e,i,d:dayData(e.id,k)}));const wd=(new Date().getDay()+6)%7;
+ const inn=rows.filter(r=>r.d.open).length,late=rows.filter(r=>r.d.late).length,done=rows.filter(r=>r.d.o).length,pend=rows.filter(r=>!r.d.i&&r.e.off!==wd).length;
+ P.innerHTML=`<div class="kpi"><div><b>${inn}</b><span>en turno ahora</span></div><div><b>${done}</b><span>ya terminaron</span></div><div><b style="color:${late?'var(--w)':''}">${late}</b><span>retardos hoy (+10 min)</span></div><div><b>${pend}</b><span>aún no llegan / descanso no</span></div></div>
+ <div class="card tw"><table><tr><th>Empleado</th><th>Turno</th><th>Entrada</th><th>Comida</th><th>Salida</th><th>Horas</th><th>Estado</th></tr>${rows.map(({e,i,d})=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><span class="av" style="background:${COL[i]};width:30px;height:30px;font-size:12px">${ini(e.n)}</span><span><b>${e.n}</b><br><span class="small">${e.r}</span></span></div></td><td class="small">${e.in}–${e.out==='23:59'?'00:00':e.out}</td><td>${d.i?hm(d.i.ts):'—'}${d.late?` <span class="tag w">+${d.late} min</span>`:''}</td><td>${d.ls?hm(d.ls.ts)+'–'+(d.le?hm(d.le.ts):'…'):'—'}</td><td>${d.o?hm(d.o.ts):'—'}</td><td>${d.i?h1(d.o?d.hrs:((Date.now()-d.i.ts)/3600000-(d.ls&&d.le?(d.le.ts-d.ls.ts)/3600000:0))):'—'}</td><td>${e.off===wd?'<span class="tag">Descanso</span>':d.o?'<span class="tag ok">Terminó</span>':d.open?'<span class="tag p">En turno</span>':'<span class="tag">Sin llegar</span>'}</td></tr>`).join('')}</table></div>
+ <p class="small" style="margin-top:10px">Checa con cualquier empleado en el celular y la tabla se actualiza al instante.</p>`}
+function sem(P){const st=WK==='prev'?prevStart:weekStart;const W=weekCalc(st);const ex=W.filter(w=>w.ex>0);const near=WK==='cur'?W.filter(w=>w.ex===0&&w.tot>=36):[];
+ const end=new Date(st);end.setDate(end.getDate()+6);
+ P.innerHTML=`<div class="tabs"><button class="${WK==='prev'?'on':''}" data-w="prev">Semana pasada</button><button class="${WK==='cur'?'on':''}" data-w="cur">Esta semana</button></div>
+ <p class="small" style="margin-bottom:10px">${st.toLocaleDateString('es-MX',{day:'numeric',month:'long'})} – ${end.toLocaleDateString('es-MX',{day:'numeric',month:'long'})} · Tope 2027: <b>46 h ordinarias</b>; las primeras 9 h extra se pagan dobles y el excedente triple.</p>
+ ${ex.map(w=>`<div class="alert bad"><b>${w.e.n}</b> trabajó ${h1(w.tot)}: <b>${h1(w.ex)} extra</b> (${h1(w.dob)} dobles${w.tri?`, ${h1(w.tri)} triples`:''}) → costo aprox. <b>${mxn(w.cost)}</b> adicionales.${w.ex>13?' <b>Rebasa el máximo legal de tiempo extra para 2027 (9 h dobles + 4 h triples).</b>':''}</div>`).join('')}
+ ${!ex.length&&WK==='prev'?'<div class="alert ok">Nadie rebasó las 46 h la semana pasada.</div>':''}
+ ${near.map(w=>`<div class="alert w"><b>${w.e.n}</b> lleva ${h1(w.tot)} esta semana. Si sigue con su horario normal, va a pasar de las 46 h; ajusta su descanso o tendrás que pagar horas extra.</div>`).join('')}
+ <div class="card tw"><table><tr><th>Empleado</th>${W[0].ks.map(k=>`<th>${dlabel(k).replace(/ de \S+$/,'')}</th>`).join('')}<th>Total</th><th style="min-width:110px">vs 46 h</th><th>Extra</th><th>Retardos</th><th>Faltas</th></tr>
+ ${W.map(w=>`<tr><td><b>${w.e.n}</b></td>${w.ds.map(d=>`<td class="small">${d.hrs?h1(d.hrs).replace(' h',''):d.i?'<span class="tag w">abierto</span>':'·'}${d.corr?' ✎':''}</td>`).join('')}<td><b>${h1(w.tot)}</b></td><td><div class="bar"><i style="width:${Math.min(100,w.tot/46*100)}%;background:${w.ex?'var(--bad)':w.tot>=40?'var(--w)':'var(--ok)'}"></i></div></td><td>${w.ex?`<span class="tag bad">${h1(w.ex)}</span>`:'—'}</td><td>${w.lates||'—'}</td><td>${w.abs?`<span class="tag w">${w.abs}</span>`:'—'}</td></tr>`).join('')}</table></div>
+ <p class="small" style="margin-top:10px">✎ = día con corrección del encargado. "abierto" = checó entrada pero no salida.</p>`;
+ $$('#pane [data-w]').forEach(b=>b.onclick=()=>{WK=b.dataset.w;render()})}
+function verify(){let prev='0'.repeat(64);for(const r of REC){const h=sha256([r.id,r.emp,r.type,r.ts,r.src,r.ref||'',r.reason||'',prev].join('|'));if(r.prev!==prev||h!==r.hash)return r;prev=r.hash}return null}
+function bit(P){const last=REC.slice(-14).reverse();
+ P.innerHTML=`<div class="card" style="margin-bottom:12px"><h3 style="margin-bottom:6px">Cada checada queda sellada</h3><p class="small">Cada registro guarda una huella (hash) calculada con sus datos y con la huella del registro anterior. Si alguien cambia una hora, aunque sea directo en la base de datos, la cadena se rompe y el sistema lo marca. Así el registro es <b>inviolable y trazable</b>.</p>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="ver">Verificar toda la bitácora (${REC.length} registros)</button><button class="btn g" id="tam">${TAMPER?'Restaurar registro original':'Simular que alguien altera una hora'}</button></div><div id="vr" style="margin-top:12px"></div></div>
+ <div class="card tw"><table><tr><th>#</th><th>Fecha y hora</th><th>Empleado</th><th>Tipo</th><th>Origen</th><th>Huella</th></tr>${last.map(r=>`<tr><td>${r.id}</td><td>${dlabel(dkey(r.ts))} ${hm(r.ts)}</td><td>${empById(r.emp).n}</td><td>${TYPES[r.type]}${r.corr?' <span class="tag w">corrección</span>':''}</td><td class="small">${r.src}</td><td class="mono">${r.hash.slice(0,12)}…</td></tr>`).join('')}</table><p class="small" style="margin-top:8px">Mostrando los 14 más recientes.</p></div>`;
+ $('#ver').onclick=()=>{const bad=verify();$('#vr').innerHTML=bad?`<div class="alert bad">⚠️ <b>Cadena rota en el registro #${bad.id}</b> (${empById(bad.emp).n}, ${TYPES[bad.type]}). Alguien modificó este registro después de guardarse. El reporte lo marcará como alterado.</div>`:`<div class="alert ok">✓ Los ${REC.length} registros están íntegros. Ninguno fue alterado.</div>`};
+ $('#tam').onclick=()=>{const r=REC[Math.floor(REC.length/2)];if(!TAMPER){r._o=r.ts;r.ts-=45*60000;TAMPER=true;toast(`Se cambió la hora del registro #${r.id} sin pasar por el sistema`)}else{r.ts=r._o;TAMPER=false;toast('Registro restaurado')}render();$('#ver').click()}}
+function cor(P){const cs=REC.filter(r=>r.corr).reverse();const k=dkey(Date.now());
+ P.innerHTML=`<div class="g2"><div class="card"><h3>Agregar corrección</h3><p class="small">Para olvidos o errores. El registro original nunca se borra; la corrección se agrega con motivo y quién la hizo.</p>
+ <label class="f">Empleado</label><select class="inp" id="ce">${EMP.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</select>
+ <label class="f">Tipo</label><select class="inp" id="ct">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+ <label class="f">Hora correcta (hoy)</label><input class="inp" type="time" id="ch" value="${hm(Date.now())}">
+ <label class="f">Motivo</label><input class="inp" id="cm" placeholder="Ej. Se le descargó el celular, confirmado por el encargado">
+ <button class="btn w" style="margin-top:12px" id="cg">Guardar corrección</button></div>
+ <div class="card"><h3>Historial de correcciones</h3>${cs.map(r=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><b>${empById(r.emp).n}</b> · ${TYPES[r.type]} ${dlabel(dkey(r.ts))} ${hm(r.ts)}<br><span class="small">“${r.reason}” — ${r.by}, registrado ${dlabel(dkey(r.at))} ${hm(r.at)}</span></div>`).join('')||'<p class="small">Sin correcciones.</p>'}</div></div>`;
+ $('#cg').onclick=()=>{const m=$('#cm').value.trim();if(!m)return toast('Escribe el motivo: es obligatorio');const [h,mi]=$('#ch').value.split(':').map(Number);const d=new Date();d.setHours(h,mi,0,0);
+  addRec(+$('#ce').value,$('#ct').value,d.getTime(),'Corrección del encargado',{corr:1,reason:m,by:'Dueño (demo)',at:Date.now()});toast('Corrección guardada y sellada en la bitácora');render()}}
+function rep(P){P.innerHTML=`<div class="card"><h3>Reporte de jornada</h3><p class="small">Lo que entregarías si la autoridad laboral lo pide. Incluye entradas, salidas, comidas, horas, horas extra, correcciones con motivo y la huella de verificación.</p>
+ <div class="g2" style="margin-top:6px"><div><label class="f">Periodo</label><select class="inp" id="rp"><option value="prev">Semana pasada</option><option value="cur">Esta semana</option></select></div><div><label class="f">Empleado</label><select class="inp" id="re"><option value="0">Todos</option>${EMP.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</select></div></div>
+ <button class="btn a" style="margin-top:14px" id="rg">Generar reporte</button></div>`;
+ $('#rg').onclick=()=>{const st=$('#rp').value==='prev'?prevStart:weekStart;const id=+$('#re').value;const W=weekCalc(st).filter(w=>!id||w.e.id===id);const bad=verify();const end=new Date(st);end.setDate(end.getDate()+6);
+  modal(`<div id="printArea"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><h2>Registro electrónico de jornada</h2><p class="small">Taquería La Esquina (ejemplo) · RFC XAXX010101000 · Durango, Dgo.<br>Periodo: ${st.toLocaleDateString('es-MX')} – ${end.toLocaleDateString('es-MX')} · Generado ${new Date().toLocaleString('es-MX')}</p></div><span class="tag ${bad?'bad':'ok'}">${bad?'Bitácora con alteraciones':'Bitácora íntegra'}</span></div>
+  ${W.map(w=>`<h3 style="margin:16px 0 6px">${w.e.n} · ${w.e.r}</h3><table><tr><th>Día</th><th>Entrada</th><th>Inicio comida</th><th>Fin comida</th><th>Salida</th><th>Horas</th><th>Obs.</th></tr>${w.ds.map((d,i)=>`<tr><td>${dlabel(w.ks[i])}</td><td>${d.i?hm(d.i.ts):'—'}</td><td>${d.ls?hm(d.ls.ts):'—'}</td><td>${d.le?hm(d.le.ts):'—'}</td><td>${d.o?hm(d.o.ts):'—'}</td><td>${d.hrs?h1(d.hrs):'—'}</td><td class="small">${d.corr?'Corregido (ver motivo)':''}${d.late?'Retardo '+d.late+' min':''}</td></tr>`).join('')}<tr><td colspan="5"><b>Total semana</b></td><td><b>${h1(w.tot)}</b></td><td class="small">${w.ex?`Extra: ${h1(w.dob)} dobles${w.tri?', '+h1(w.tri)+' triples':''}`:'Sin horas extra'}</td></tr></table>`).join('')}
+  <p class="small" style="margin-top:14px">Huella de verificación del último registro: <span class="mono">${REC[REC.length-1].hash}</span></p>
+  <div class="g2" style="margin-top:34px"><div style="border-top:1px solid #999;padding-top:6px;text-align:center" class="small">Firma del patrón</div><div style="border-top:1px solid #999;padding-top:6px;text-align:center" class="small">Firma del trabajador</div></div></div>
+  <div class="noprint" style="display:flex;gap:8px;margin-top:16px"><button class="btn a" onclick="window.print()">Imprimir / Guardar PDF</button><button class="btn g" onclick="document.getElementById('modal').style.display='none'">Cerrar</button></div>`)}}
+function qr(seed){let s=seed;const R=()=>(s=(s*16807)%2147483647)/2147483647;const N=25;const fin=(x,y)=>{for(const [a,b] of [[0,0],[N-7,0],[0,N-7]]){if(x>=a&&x<a+7&&y>=b&&y<b+7){const dx=x-a,dy=y-b;return(dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4))?1:0}}return-1};
+ let h='';for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=fin(x,y);h+=`<i class="${f===1||(f===-1&&R()<.48)?'k':''}"></i>`}return`<div class="qr">${h}</div>`}
+function emp(P){P.innerHTML=`<div class="g2"><div class="card"><h3>Equipo (${EMP.length})</h3>${EMP.map((e,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span class="av" style="background:${COL[i%8]}">${ini(e.n)}</span><div style="flex:1"><b>${e.n}</b><br><span class="small">${e.r} · ${e.in}–${e.out==='23:59'?'00:00':e.out} · ${mxn(e.rate)}/h</span></div></div>`).join('')}
+ <h3 style="margin-top:14px">Agregar empleado</h3><label class="f">Nombre</label><input class="inp" id="nn" placeholder="Nombre y apellido"><div class="g2"><div><label class="f">Entrada</label><input class="inp" type="time" id="ni" value="09:00"></div><div><label class="f">Salida</label><input class="inp" type="time" id="no" value="17:00"></div></div><button class="btn w" style="margin-top:12px" id="na">Agregar</button></div>
+ <div class="card" style="text-align:center"><h3>QR de la entrada</h3><p class="small">Se imprime y se pega en el local. Cada sucursal tiene el suyo.</p>${qr(42)}<p class="small">QR de ejemplo · Taquería La Esquina · Sucursal Centro</p><div class="alert ok" style="text-align:left;margin-top:12px">Radio permitido: <b>80 m</b> alrededor del local. Fuera de ese radio la checada se bloquea o queda marcada para revisión.</div></div></div>`;
+ $('#na').onclick=()=>{const n=$('#nn').value.trim();if(!n)return toast('Escribe el nombre');const id=EMP.length+1;EMP.push({id,n,r:'Nuevo',in:$('#ni').value,out:$('#no').value,pin:String(1000+id*111).slice(0,4),rate:50,off:6});toast(`${n} agregado. Ya aparece en el celular`);render();ph()}}
+
+/* Cuenta regresiva */
+(function(){const t=new Date(2027,0,1);const d=Math.ceil((t-new Date())/86400000);if(d>0){$('#cdN').textContent=d;$('#cdT').textContent=d===1?'día para que sea obligatorio':'días para que sea obligatorio'}else{$('#cdL').textContent='Vigente desde';$('#cdN').textContent='1 ene';$('#cdT').textContent='2027 · ya es obligatorio'}})();
+ph();render();
+</script>
+</body>
+</html>
